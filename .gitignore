@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+out/
+dist/
+release/
+*.tsbuildinfo
+
+# Python
+backend/**/__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# App data (created at runtime)
+data/
+servers/
+backups/
+logs/
+*.db
+*.sqlite3
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local

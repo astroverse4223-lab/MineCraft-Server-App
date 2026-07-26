@@ -1,0 +1,78 @@
+{
+  "name": "minecontrol-pro",
+  "version": "0.1.0",
+  "description": "MineControl Pro – Professional Minecraft Server Manager for Windows",
+  "main": "./out/main/index.js",
+  "author": "MineControl Pro",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "backend": "python -m uvicorn app.main:app --host 127.0.0.1 --port 8770 --reload --app-dir backend",
+    "dev": "electron-vite dev",
+    "dev:all": "concurrently -k -n backend,electron -c blue,green \"npm run backend\" \"npm run dev\"",
+    "build": "electron-vite build",
+    "build:backend": "pyinstaller backend/mcp-backend.spec --noconfirm --distpath resources/backend-dist --workpath backend/build",
+    "build:win": "npm run build && electron-builder --win",
+    "dist": "npm run build:backend && npm run build && electron-builder --win",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "lint": "eslint . --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "framer-motion": "^11.11.17",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^2.13.3",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.minecontrol.pro",
+    "productName": "MineControl Pro",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "resources/**/*",
+      "!resources/backend-dist/**"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": ["**/*", "!**/__pycache__/**", "!**/*.pyc", "!build/**", "!.pytest_cache/**", "!tests/**"]
+      },
+      {
+        "from": "resources/backend-dist",
+        "to": "backend-dist",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
